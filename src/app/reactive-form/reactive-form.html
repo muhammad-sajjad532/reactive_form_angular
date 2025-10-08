@@ -1,0 +1,61 @@
+<div class="container" style="max-width: 400px; margin: 30px auto;">
+  <h2>Signup Form</h2>
+
+  <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+
+    <!-- Name -->
+    <label>Name:</label>
+    <input type="text" formControlName="name" class="form-control" />
+    <small *ngIf="signupForm.get('name')?.hasError('required') && signupForm.get('name')?.touched">
+      Name is required
+    </small>
+    <small *ngIf="signupForm.get('name')?.hasError('minlength')">
+      Name must be at least 3 characters
+    </small>
+
+    <br />
+
+    <!-- Email -->
+    <label>Email:</label>
+    <input type="email" formControlName="email" class="form-control" />
+    <small *ngIf="signupForm.get('email')?.hasError('required') && signupForm.get('email')?.touched">
+      Email is required
+    </small>
+    <small *ngIf="signupForm.get('email')?.hasError('email')">
+      Invalid email format
+    </small>
+
+    <br />
+
+    <!-- Password -->
+    <label>Password:</label>
+    <input type="password" formControlName="password" class="form-control" />
+    <small *ngIf="signupForm.get('password')?.hasError('required') && signupForm.get('password')?.touched">
+      Password is required
+    </small>
+    <small *ngIf="signupForm.get('password')?.hasError('minlength')">
+      Minimum 6 characters required
+    </small>
+
+    <br />
+
+    <!-- Dynamic Phone Numbers -->
+    <label>Phone Numbers:</label>
+    <div formArrayName="phones">
+      <div *ngFor="let phone of phones.controls; let i = index">
+        <input [formControlName]="i" placeholder="Enter phone {{ i + 1 }}" class="form-control" />
+      </div>
+    </div>
+
+    <button type="button" (click)="addPhone()">+ Add Phone</button>
+
+    <br /><br />
+
+    <button type="submit" [disabled]="signupForm.invalid">Submit</button>
+  </form>
+
+  <hr />
+
+  <h3>📋 Form Value (Live Preview):</h3>
+  <pre>{{ signupForm.value | json }}</pre>
+</div>
